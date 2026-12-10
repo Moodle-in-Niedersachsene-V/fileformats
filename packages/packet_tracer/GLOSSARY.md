@@ -13,3 +13,14 @@
 - **Version**: the text of `PACKETTRACER5/VERSION`, for example `8.2.2.0400`. The package reports it and does not judge it.
 - **Rejection**: the result for a file that is not fully understood; it consists of a reason from a fixed set and never carries content. The package rejects instead of repairing.
 - **Limit**: the maximum size of the file and of the unpacked XML, checked before the expensive steps; see `defaultMaxFileBytes` and `defaultMaxDecodedBytes`.
+- **Topology**: the model of the network in a file: devices, cables, notes. Built from the XML tree of a read file; it reports the raw values and does not judge them. Not "network" and not "configuration", which is one part of a device.
+- **Device**: an entry of `NETWORK/DEVICES`, with type, model, name, network cards, VLAN table and configurations.
+- **Device position**: the place of a device in `NETWORK/DEVICES`, counted from 1. The only identity of a device that the model exposes; valid inside one file only. Not the internal reference (`SAVE_REF_ID`), which Packet Tracer assigns anew at every save and which the model does not expose.
+- **Cable**: a connection between two devices (`NETWORK/LINKS/LINK`), with two ends, each a device position and a port name, the medium and the cable type. Avoid "link" (the XML element) and "connection".
+- **DCE side**: the end of a serial cable that provides the clock. Named in the file by device and port; the model marks the end it belongs to, or reports that it cannot be assigned.
+- **Network card**: an entry `PORT` below the `MODULE` elements of a device, numbered from 1. Avoid "interface" (that is the name used in configurations) and "port" (the connector name at a cable end).
+- **Raw value**: a string exactly as in the file, or `null` if its element or attribute is absent or cannot be read. The model holds no other kind of value.
+- **Configuration**: the lines of `RUNNINGCONFIG` or `STARTUPCONFIG` of a device, complete and in file order. The running configuration is what the device uses, the startup configuration what was saved.
+- **Matching**: assigning the devices of one file to those of another file that holds the same network, by name, cabling, or type and model, in this order.
+- **Reference file**: the file whose device positions the result of matching refers to. The other file is just called *other*.
+- **Ambiguity**: a device of the other file that remains open and could correspond to several open devices of the reference file, because they have the same type and model; the matching does not pair them.

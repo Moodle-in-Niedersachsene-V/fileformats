@@ -12,7 +12,7 @@ This project is licensed under the MIT License, see [LICENSE.md](LICENSE.md). Ea
 
 ## Packages
 
-- [packet_tracer](packages/packet_tracer/README.md): reads and writes the XML inside Cisco Packet Tracer `.pkt` files.
+- [packet_tracer](packages/packet_tracer/README.md): reads and writes the XML inside Cisco Packet Tracer `.pkt` files, interprets it as a topology and matches the devices of two files.
 
 # Developer Guide
 
