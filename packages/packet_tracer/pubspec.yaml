@@ -1,0 +1,52 @@
+name: packet_tracer
+description: Reads and writes the XML inside Cisco Packet Tracer .pkt files, in pure Dart.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+# Licenses: every package, including indirect ones, must allow distributing
+# this package under MIT; checked against the LICENSE files of the versions
+# in pubspec.lock.
+#   archive        MIT (file LICENSE; LICENSE-other.md names included parts
+#                  under MIT, BSD 3-Clause, the zlib license and the BSD-like
+#                  license of bzip2)
+#   posix (of archive)
+#                  MIT
+#   pointycastle   MIT (file LICENSE; an Apache 2.0 license is attached for
+#                  the scrypt part; `licenses/LICENSE-BouncyCastle.html` has
+#                  the contradictory header "LGPL 3 and MPL 2.0", but its text
+#                  and `LICENSE` are MIT)
+#   xml            MIT (file LICENSE)
+#   petitparser (of xml)
+#                  MIT (file LICENSE)
+#   collection, convert, typed_data (of pointycastle), args, meta (of xml),
+#   ffi, path (of posix), lints and test with their dependencies
+#   (development only)
+#                  BSD 3-Clause, except node_preamble and yaml (MIT)
+# Whoever adds or updates a package checks its license again.
+#
+# pointycastle is pinned to exactly 4.0.0 (no ^): the tests recompute the
+# reference vectors of Twofish and EAX, and a new version is adopted only after
+# that recomputation passes. The code relies on internals of its EAX
+# implementation (see `lib/src/twofish_eax.dart`) that a new version may change.
+#
+# archive inflates the zlib stream without `dart:io`.
+#
+# xml reads the document to a tree; it tolerates raw control characters in text
+# without changing them and never resolves entities of a DOCTYPE declaration.
+# It is limited to below 7.2.0 because 7.2.0 normalizes line endings and
+# whitespace in attribute values while parsing (XML 1.0 sections 2.11 and
+# 3.3.3), so the tree no longer holds the characters as they are in the file;
+# the tests check that they are kept. A new version is adopted only after that
+# check passes.
+dependencies:
+  archive: ^4.7.1
+  pointycastle: 4.0.0
+  xml: '>=7.1.0 <7.2.0'
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.6

@@ -1,0 +1,25 @@
+name: fileformats_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+workspace:
+  - packages/packet_tracer
+
+dev_dependencies:
+  melos: ^7.0.0
+
+melos:
+  scripts:
+    format:
+      description: Check that all code is formatted.
+      run: dart format --set-exit-if-changed .
+    analyze:
+      description: Analyze all packages.
+      exec: dart analyze
+    test:
+      description: Run the tests of all packages.
+      exec: dart test
+      packageFilters:
+        dirExists: test
